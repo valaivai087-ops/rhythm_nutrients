@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>你的節律，正在悄悄崩壞</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&family=Noto+Sans+TC:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#1A1612;
+  --paper:#FAF6F0;
+  --sage:#4A6741;
+  --sage-lt:#EAF0E8;
+  --amber:#B85C00;
+  --amber-lt:#FEF3E8;
+  --rust:#8B2E00;
+  --rust-lt:#FDEAE0;
+  --teal:#1B5070;
+  --teal-lt:#E5F0F7;
+  --gold:#9A7200;
+  --gold-lt:#FEF8E6;
+  --border:#DDD5C8;
+  --text2:#5A4F44;
+  --text3:#8A7F74;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Noto Sans TC',sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  min-height:100vh;
+  line-height:1.7;
+}
+
+/* ── HEADER ── */
+.site-header{
+  background:var(--ink);
+  padding:16px 20px;
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:100;
+}
+.header-brand{
+  font-family:'Noto Serif TC',serif;
+  font-size:15px;font-weight:700;
+  color:#FAF6F0;letter-spacing:.05em;
+}
+.header-cta{
+  background:var(--amber);color:#fff;
+  font-size:13px;font-weight:600;
+  padding:7px 16px;border-radius:4px;
+  border:none;cursor:pointer;text-decoration:none;
+  transition:.15s;white-space:nowrap;
+}
+.header-cta:hover{background:var(--rust)}
+
+/* ── HERO ── */
+.hero{
+  background:var(--ink);
+  padding:3.5rem 1.4rem 3rem;
+  text-align:center;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;
+  top:-60px;left:50%;transform:translateX(-50%);
+  width:400px;height:400px;border-radius:50%;
+  background:radial-gradient(circle,rgba(74,103,65,.35) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero-eyebrow{
+  display:inline-block;
+  font-size:11px;font-weight:600;letter-spacing:.15em;
+  color:rgba(255,255,255,.5);text-transform:uppercase;
+  margin-bottom:16px;
+}
+.hero-title{
+  font-family:'Noto Serif TC',serif;
+  font-size:clamp(26px,7vw,38px);
+  font-weight:900;line-height:1.3;
+  color:#FAF6F0;
+  margin-bottom:14px;
+}
+.hero-title em{
+  color:#C8B090;font-style:normal;
+  border-bottom:2px solid rgba(200,176,144,.4);
+}
+.hero-sub{
+  font-size:14px;color:rgba(255,255,255,.65);
+  max-width:320px;margin:0 auto 28px;line-height:1.8;
+}
+.hero-stats{
+  display:flex;justify-content:center;gap:24px;
+  margin-bottom:32px;
+}
+.hero-stat-n{
+  font-family:'Noto Serif TC',serif;
+  font-size:28px;font-weight:900;color:#C8B090;
+  display:block;
+}
+.hero-stat-l{font-size:11px;color:rgba(255,255,255,.5);margin-top:2px}
+.hero-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--amber);color:#fff;
+  font-size:15px;font-weight:600;
+  padding:14px 28px;border-radius:4px;
+  text-decoration:none;transition:.15s;
+  box-shadow:0 4px 20px rgba(184,92,0,.4);
+}
+.hero-btn:hover{background:var(--rust);transform:translateY(-1px)}
+
+/* ── SECTION ── */
+.section{padding:2.5rem 1.2rem}
+.section-label{
+  display:flex;align-items:center;gap:10px;
+  font-size:11px;font-weight:600;letter-spacing:.12em;
+  color:var(--text3);text-transform:uppercase;
+  margin-bottom:10px;
+}
+.section-label::before{content:'';display:block;width:20px;height:1px;background:currentColor}
+.section-title{
+  font-family:'Noto Serif TC',serif;
+  font-size:22px;font-weight:700;color:var(--ink);
+  margin-bottom:6px;line-height:1.4;
+}
+.section-sub{font-size:13px;color:var(--text2);margin-bottom:18px;line-height:1.7}
+
+/* ── QUIZ ── */
+.quiz-wrap{
+  background:#fff;border:1px solid var(--border);
+  border-radius:8px;overflow:hidden;
+  margin-bottom:12px;
+}
+.quiz-progress-bar{height:3px;background:#EDE8E2}
+.quiz-progress-fill{height:100%;background:var(--sage);transition:.4s}
+.quiz-body{padding:18px}
+.quiz-q{font-size:15px;font-weight:600;color:var(--ink);margin-bottom:14px;line-height:1.6}
+.quiz-opts{display:flex;flex-direction:column;gap:7px}
+.quiz-opt{
+  background:var(--paper);
+  border:1.5px solid var(--border);
+  border-radius:5px;padding:11px 14px;
+  font-size:13px;color:var(--ink);
+  cursor:pointer;text-align:left;
+  transition:.13s;line-height:1.5;
+}
+.quiz-opt:hover{border-color:var(--sage);background:var(--sage-lt)}
+.quiz-opt.chosen{border-color:var(--sage);background:var(--sage-lt);font-weight:600}
+.quiz-nav{display:flex;gap:8px;margin-top:14px}
+.btn-sage{
+  flex:1;background:var(--sage);color:#fff;
+  border:none;border-radius:5px;padding:12px;
+  font-size:14px;font-weight:600;cursor:pointer;transition:.15s;
+}
+.btn-sage:hover{background:#3A5632}
+.btn-sage:disabled{background:#C0C0C0;cursor:not-allowed}
+.btn-back{
+  background:var(--paper);color:var(--text2);
+  border:1px solid var(--border);border-radius:5px;
+  padding:12px 14px;font-size:14px;cursor:pointer;
+}
+
+/* ── RESULT ── */
+.result-hero{
+  background:linear-gradient(135deg,var(--ink) 0%,#2A3A1A 100%);
+  border-radius:8px;padding:20px;color:#FAF6F0;
+  margin-bottom:12px;
+}
+.result-type{font-size:11px;font-weight:600;letter-spacing:.1em;color:rgba(255,255,255,.5);text-transform:uppercase;margin-bottom:8px}
+.result-title{font-family:'Noto Serif TC',serif;font-size:22px;font-weight:700;color:#C8B090;margin-bottom:8px;line-height:1.35}
+.result-desc{font-size:13px;color:rgba(255,255,255,.75);line-height:1.7}
+
+/* ── SYSTEM CARDS ── */
+.sys-cards{display:flex;flex-direction:column;gap:10px;margin:10px 0}
+.sys-card{
+  border-radius:7px;overflow:hidden;
+  border:1px solid var(--border);
+  background:#fff;
+}
+.sys-card-head{
+  display:flex;align-items:center;gap:10px;
+  padding:11px 14px;cursor:pointer;
+}
+.sys-icon{
+  width:34px;height:34px;border-radius:5px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;flex-shrink:0;
+}
+.sys-name{font-size:14px;font-weight:600;color:var(--ink)}
+.sys-tag{font-size:11px;color:var(--text3);margin-top:2px}
+.sys-chevron{margin-left:auto;color:var(--text3);font-size:16px;transition:.2s}
+.sys-body{display:none;padding:0 14px 14px}
+.sys-body.open{display:block}
+.sys-quote{
+  background:var(--amber-lt);
+  border-left:3px solid var(--amber);
+  border-radius:3px;padding:10px 13px;
+  font-size:13px;color:var(--amber);
+  font-weight:600;line-height:1.6;
+  margin-bottom:10px;
+}
+.sys-body-label{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--text3);margin-bottom:6px;text-transform:uppercase}
+.symptom-row{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.symptom-chip{
+  font-size:12px;padding:3px 9px;border-radius:999px;
+}
+.chip-emo{background:var(--teal-lt);color:var(--teal)}
+.chip-sym{background:var(--rust-lt);color:var(--rust)}
+.sys-path{font-size:12px;color:var(--text2);line-height:1.7;margin-bottom:10px}
+.nut-list{display:flex;flex-direction:column;gap:6px}
+.nut-item{
+  background:var(--sage-lt);
+  border:1px solid rgba(74,103,65,.2);
+  border-radius:5px;padding:9px 12px;
+  display:flex;gap:8px;align-items:flex-start;
+}
+.nut-dot{color:var(--sage);font-size:14px;flex-shrink:0;margin-top:1px}
+.nut-text{font-size:13px;color:var(--ink);line-height:1.6}
+.nut-text strong{color:var(--sage);font-weight:600}
+
+/* ── NUTRIENT CTA ── */
+.nut-cta{
+  background:var(--ink);border-radius:8px;
+  padding:18px;margin:14px 0;
+}
+.nut-cta-title{
+  font-family:'Noto Serif TC',serif;
+  font-size:16px;font-weight:700;color:#FAF6F0;margin-bottom:6px;
+}
+.nut-cta-sub{font-size:12px;color:rgba(255,255,255,.55);line-height:1.6;margin-bottom:14px}
+.nut-cta-btn{
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  background:var(--amber);color:#fff;
+  font-size:14px;font-weight:600;
+  padding:13px;border-radius:5px;
+  text-decoration:none;transition:.15s;
+  border:none;cursor:pointer;width:100%;
+}
+.nut-cta-btn:hover{background:var(--rust)}
+
+/* ── 10 RHYTHM CARDS (horizontal scroll on mobile) ── */
+.rhythm-grid{display:flex;flex-direction:column;gap:10px}
+.r-card{
+  background:#fff;border:1px solid var(--border);
+  border-radius:8px;padding:14px;
+  cursor:pointer;transition:.15s;
+}
+.r-card:hover{border-color:var(--sage)}
+.r-card-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.r-num{
+  font-family:'Noto Serif TC',serif;
+  font-size:22px;font-weight:900;color:var(--border);
+  width:32px;flex-shrink:0;line-height:1;
+}
+.r-title{font-size:14px;font-weight:600;color:var(--ink)}
+.r-emo{font-size:12px;color:var(--text3);margin-top:2px}
+.r-punch{
+  font-size:13px;font-style:italic;
+  color:var(--amber);font-weight:500;
+  border-left:2px solid var(--amber);
+  padding-left:10px;
+  line-height:1.6;
+}
+
+/* ── REPAIR ORDER ── */
+.repair-flow{
+  display:flex;flex-direction:column;align-items:center;
+  gap:2px;margin:14px 0;
+}
+.repair-step{
+  background:#fff;border:1px solid var(--border);
+  border-radius:5px;padding:10px 20px;
+  font-size:13px;font-weight:600;color:var(--ink);
+  text-align:center;width:100%;max-width:240px;
+}
+.repair-step.active{background:var(--sage);color:#fff;border-color:var(--sage)}
+.repair-arr{color:var(--text3);font-size:18px;line-height:1}
+
+/* ── STICKY BUY ── */
+.sticky-buy{
+  position:fixed;bottom:0;left:0;right:0;
+  background:var(--ink);border-top:1px solid rgba(255,255,255,.1);
+  padding:12px 16px;z-index:200;
+  display:flex;gap:10px;align-items:center;
+}
+.sticky-txt{flex:1;font-size:12px;color:rgba(255,255,255,.6);line-height:1.4}
+.sticky-txt strong{color:var(--lgold,#C8B090);display:block;font-size:13px;margin-bottom:1px}
+.sticky-btn{
+  background:var(--amber);color:#fff;
+  font-size:13px;font-weight:700;
+  padding:11px 18px;border-radius:4px;
+  text-decoration:none;white-space:nowrap;flex-shrink:0;
+  transition:.15s;
+}
+.sticky-btn:hover{background:var(--rust)}
+
+/* ── UTILS ── */
+.divider{border:none;border-top:1px solid var(--border);margin:2rem 0}
+.toast{position:fixed;bottom:76px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:9px 18px;border-radius:999px;font-size:13px;opacity:0;transition:.3s;pointer-events:none;z-index:999;white-space:nowrap}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-brand">節律修復計畫</div>
+  <a class="header-cta" href="https://myship.7-11.com.tw/general/detail/GM2407210007294" target="_blank">立即選購</a>
+</header>
+
+<!-- ── HERO ─────────────────────────────────────── -->
+<div class="hero">
+  <div class="hero-eyebrow">功能醫學 × 節律修復</div>
+  <h1 class="hero-title">你補了很多<br>卻一直沒好<br>因為你漏掉了<em>節律</em></h1>
+  <p class="hero-sub">症狀不是問題。節律崩壞，才是問題的源頭。先修節律，再談對抗。</p>
+  <div class="hero-stats">
+    <div>
+      <span class="hero-stat-n">7</span>
+      <span class="hero-stat-l">大生理系統</span>
+    </div>
+    <div>
+      <span class="hero-stat-n">10</span>
+      <span class="hero-stat-l">節律失衡類型</span>
+    </div>
+    <div>
+      <span class="hero-stat-n">2分</span>
+      <span class="hero-stat-l">找出你的狀態</span>
+    </div>
+  </div>
+  <a class="hero-btn" href="#quiz">▶ 找出我的節律問題</a>
+</div>
+
+<!-- ── REPAIR ORDER ──────────────────────────────── -->
+<div class="section" style="background:#fff;padding-bottom:1.5rem">
+  <div class="section-label">修復邏輯</div>
+  <h2 class="section-title">修復順序，永遠是這樣</h2>
+  <p class="section-sub">很多人直接補到症狀層，跳過了最重要的底層。這就是為什麼補了沒用。</p>
+  <div class="repair-flow">
+    <div class="repair-step active">① 節律</div>
+    <div class="repair-arr">↓</div>
+    <div class="repair-step">② 神經</div>
+    <div class="repair-arr">↓</div>
+    <div class="repair-step">③ 免疫</div>
+    <div class="repair-arr">↓</div>
+    <div class="repair-step">④ 內分泌</div>
+    <div class="repair-arr">↓</div>
+    <div class="repair-step">⑤ 器官</div>
+    <div class="repair-arr">↓</div>
+    <div class="repair-step">⑥ 症狀</div>
+  </div>
+  <p style="font-size:12px;color:var(--text3);text-align:center;margin-top:10px">多數人從第六層開始，然後說「補了沒用」</p>
+</div>
+
+<!-- ── QUIZ ──────────────────────────────────────── -->
+<div class="section" id="quiz">
+  <div class="section-label">2 分鐘自我檢測</div>
+  <h2 class="section-title">你的節律，正在哪裡崩壞？</h2>
+  <p class="section-sub">誠實作答，找出你的主要失衡類型，再給你精準的營養建議。</p>
+  <div id="quiz-area"></div>
+</div>
+
+<!-- ── 10 RHYTHM TYPES ────────────────────────────── -->
+<div class="section" style="background:#fff">
+  <div class="section-label">10 大節律失衡類型</div>
+  <h2 class="section-title">你認得出自己嗎？</h2>
+  <p class="section-sub">每一種情緒模式，背後都是具體的生理失衡。找到根源，才能真正修復。</p>
+  <div class="rhythm-grid" id="rhythm-grid"></div>
+</div>
+
+<!-- ── SYSTEM DETAIL ─────────────────────────────── -->
+<div class="section">
+  <div class="section-label">功能醫學系統解析</div>
+  <h2 class="section-title">7大系統，全部有解</h2>
+  <p class="section-sub">點開每個類型，看清楚是哪個系統失衡，需要哪些精準補充。</p>
+  <div class="sys-cards" id="sys-cards"></div>
+</div>
+
+<!-- ── FINAL CTA ─────────────────────────────────── -->
+<div class="section" style="background:var(--ink);padding:2.5rem 1.4rem">
+  <div style="text-align:center;margin-bottom:20px">
+    <div class="hero-eyebrow" style="color:rgba(255,255,255,.4)">精準補充，從節律開始</div>
+    <h2 style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:700;color:#FAF6F0;margin-bottom:8px;line-height:1.4">補對層，才補得到效果</h2>
+    <p style="font-size:13px;color:rgba(255,255,255,.55);line-height:1.7;max-width:300px;margin:0 auto">不是缺什麼就補什麼。而是先找出失衡的系統，再用精準的方式補回來。</p>
+  </div>
+  <a class="nut-cta-btn" href="https://myship.7-11.com.tw/general/detail/GM2407210007294" target="_blank" style="max-width:320px;margin:0 auto;display:flex">
+    ☕ 前往選購我的修復方案
+  </a>
+  <p style="text-align:center;font-size:12px;color:rgba(255,255,255,.3);margin-top:10px">7-ELEVEN myship · 冠貞生技</p>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- STICKY -->
+<div class="sticky-buy">
+  <div class="sticky-txt"><strong>節律修復方案</strong>依你的失衡類型精選</div>
+  <a class="sticky-btn" href="https://myship.7-11.com.tw/general/detail/GM2407210007294" target="_blank">立即選購 →</a>
+</div>
+
+<div style="height:72px"></div>
+
+<script>
+const SHOP = 'https://myship.7-11.com.tw/general/detail/GM2407210007294';
+
+// ── DATA ─────────────────────────────────────────
+const RHYTHMS = [
+  {
+    num:'01', title:'長期熬夜・日夜顛倒',
+    emo:'焦躁、空虛', sym:'免疫下降、癌症風險↑',
+    punch:'你不是睡不好，是整個免疫修復時鐘被打亂了。',
+    systems:['神經系統','免疫系統','粒線體'],
+    path:'晝夜節律（SCN）錯亂 → 交感神經過度 → NK 細胞活性下降 → 夜間修復與自噬失效',
+    nutrients:[
+      {name:'褪黑激素', fn:'同步晝夜節律・抗氧化・抗腫瘤訊號'},
+      {name:'甘胺酸鎂', fn:'促進深睡・抑制夜間神經興奮'},
+      {name:'色胺酸（銀杏複方）', fn:'睡眠前驅物・修復啟動'},
+    ],
+    color:'teal',
+  },
+  {
+    num:'02', title:'過度撐住・不休息',
+    emo:'壓抑、麻木', sym:'慢性疲勞、腫瘤復發',
+    punch:'一直撐，其實是在關掉修復鍵。',
+    systems:['腎上腺','免疫系統','粒線體'],
+    path:'皮質醇節律崩壞 → Treg/NK 失衡 → ATP 枯竭',
+    nutrients:[
+      {name:'維生素 C（分次）', fn:'腎上腺核心抗氧化'},
+      {name:'加強 B 群（B5/B6）', fn:'壓力荷爾蒙合成'},
+      {name:'Q10', fn:'能量修復・細胞呼吸'},
+    ],
+    color:'rust',
+  },
+  {
+    num:'03', title:'呼吸淺・一直趕',
+    emo:'焦慮、恐慌', sym:'心悸、自律神經失調',
+    punch:'焦慮不是性格，是神經沒有煞車。',
+    systems:['神經系統','心血管'],
+    path:'交感神經鎖死 → 迷走神經低活性 → HRV 降低',
+    nutrients:[
+      {name:'鎂＋鉀', fn:'穩定心律與神經放電'},
+      {name:'L-茶胺酸・GABA', fn:'降低中樞興奮'},
+      {name:'Omega-3（亞麻仁油）', fn:'抗神經發炎'},
+    ],
+    color:'teal',
+  },
+  {
+    num:'04', title:'吃太快・不餓也吃',
+    emo:'失控感', sym:'胰阻、脂肪肝',
+    punch:'不是嘴饞，是血糖節律失控。',
+    systems:['血糖代謝','肝臟','腸腦軸'],
+    path:'胰島素阻抗 → 脂質代謝失衡 → 飽足訊號延遲',
+    nutrients:[
+      {name:'鎂', fn:'改善胰島素敏感性'},
+      {name:'苦瓜提取・黃連素', fn:'血糖與情緒穩定'},
+      {name:'膽鹼・NAC', fn:'肝臟脂肪代謝'},
+    ],
+    color:'amber',
+  },
+  {
+    num:'05', title:'長期壓抑情緒',
+    emo:'無力、憂鬱', sym:'自體免疫、甲狀腺異常',
+    punch:'壓抑久了，免疫會開始打自己。',
+    systems:['免疫系統','內分泌'],
+    path:'慢性發炎 → 免疫耐受破壞 → T4→T3 轉換下降',
+    nutrients:[
+      {name:'硒', fn:'甲狀腺活化'},
+      {name:'鋅', fn:'免疫與神經傳導'},
+      {name:'Omega-3（亞麻仁油）', fn:'調節免疫極化'},
+    ],
+    color:'sage',
+  },
+  {
+    num:'06', title:'過度責任感',
+    emo:'內疚、害怕失敗', sym:'乳癌、腸胃病',
+    punch:'責任感太重，荷爾蒙會先崩潰。',
+    systems:['內分泌','肝臟解毒'],
+    path:'雌激素代謝偏移 → Phase II 解毒低效',
+    nutrients:[
+      {name:'亞麻仁渣・腸寶', fn:'雌激素代謝平衡'},
+      {name:'憂遁草・肝寶', fn:'促進荷爾蒙排除'},
+      {name:'超級 B 群・TMG', fn:'甲基化支持'},
+    ],
+    color:'rust',
+  },
+  {
+    num:'07', title:'缺乏安全感',
+    emo:'恐懼、不信任', sym:'腸道炎症、腸漏',
+    punch:'安全感低，腸道最先破防。',
+    systems:['腸胃系統','免疫'],
+    path:'腸道屏障破壞 → 組胺與 Th2 偏移',
+    nutrients:[
+      {name:'L-麩醯胺酸', fn:'修復腸黏膜'},
+      {name:'丁酸', fn:'腸道與免疫耐受'},
+      {name:'PHGG（5R）', fn:'穩定菌相'},
+    ],
+    color:'sage',
+  },
+  {
+    num:'08', title:'停不下來',
+    emo:'煩躁、易怒', sym:'發炎指數高',
+    punch:'不是你脾氣差，是發炎在說話。',
+    systems:['發炎系統','神經'],
+    path:'NF-κB 長期啟動 → 威脅感常駐',
+    nutrients:[
+      {name:'薑黃素', fn:'抑制 NF-κB 發炎路徑'},
+      {name:'Omega-3（亞麻仁油）', fn:'轉化抗發炎介質'},
+    ],
+    color:'amber',
+  },
+  {
+    num:'09', title:'長期孤獨',
+    emo:'空洞、失落', sym:'免疫監控力下降',
+    punch:'孤獨，會直接關掉免疫雷達。',
+    systems:['免疫系統','神經'],
+    path:'NK 細胞下降 → 催產素不足',
+    nutrients:[
+      {name:'鋅', fn:'免疫監控'},
+      {name:'維生素 D3 + K2', fn:'免疫調節'},
+      {name:'Omega-3（亞麻仁油）', fn:'社交神經支持'},
+    ],
+    color:'teal',
+  },
+  {
+    num:'10', title:'一直要求自己更好',
+    emo:'自責、羞愧', sym:'癌症體質維持',
+    punch:'完美主義，是最安靜的慢性毒素。',
+    systems:['神經/免疫','粒線體'],
+    path:'慢性壓力抑制免疫修復 → 氧化壓力上升',
+    nutrients:[
+      {name:'NAC', fn:'提升穀胱甘肽'},
+      {name:'硒 + 維生素 C', fn:'抗氧化防線'},
+      {name:'Q10', fn:'細胞能量與修復'},
+    ],
+    color:'rust',
+  },
+];
+
+const colorMap = {
+  teal:{bg:'var(--teal-lt)',icon:'var(--teal)'},
+  sage:{bg:'var(--sage-lt)',icon:'var(--sage)'},
+  amber:{bg:'var(--amber-lt)',icon:'var(--amber)'},
+  rust:{bg:'var(--rust-lt)',icon:'var(--rust)'},
+};
+
+const QUIZ_QS = [
+  {
+    q:'最近睡眠狀況如何？',
+    opts:['入睡困難或常醒，白天仍疲憊','睡眠尚可，但容易多夢','幾乎沒有固定睡眠時間','睡得很沉，但起床後像沒睡'],
+    scores:[0,2,0,1]
+  },
+  {
+    q:'你最常有哪種情緒狀態？',
+    opts:['焦慮、緊繃、停不下來','壓抑、麻木、說不清楚的累','自責、害怕做不夠好','空洞、失落、提不起勁'],
+    scores:[2,1,3,3]
+  },
+  {
+    q:'身體最近最常出現哪種症狀？',
+    opts:['心悸、胸悶、腸胃不適','容易感冒、傷口慢愈合','荷爾蒙相關症狀（月經亂、甲狀腺）','慢性疲勞、整個人沒電'],
+    scores:[2,0,3,1]
+  },
+  {
+    q:'你平時的生活節奏是？',
+    opts:['長期高壓，一直趕，很少真正放鬆','熬夜是常態，白天用咖啡撐著','外表很努力，但內心其實很害怕','時常覺得孤單，連累也說不出口'],
+    scores:[2,0,3,3]
+  },
+  {
+    q:'你補充過哪些保健品，但感覺效果不明顯？',
+    opts:['維生素、礦物質類','益生菌、消化相關','荷爾蒙調節類','沒有特別補充過'],
+    scores:[1,3,2,0]
+  },
+];
+
+const RESULT_MAP = [
+  {
+    range:[0,4], type:'神經疲勞型',
+    title:'你的神經系統正在超載',
+    desc:'你的問題不在缺乏某種維生素，而是神經系統長期高警報、睡眠修復不足，導致其他系統也跟著失衡。先穩定神經，其他會跟著好。',
+    priority:['鎂+鉀（神經放電穩定）','甘胺酸鎂（深睡修復）','Omega-3（亞麻仁油）（抗神經發炎）'],
+  },
+  {
+    range:[5,9], type:'腎上腺耗竭型',
+    title:'你的身體一直在「生存模式」',
+    desc:'皮質醇節律崩壞是你所有症狀的核心。你不是沒有努力，而是身體的修復機制被慢性壓力關掉了。補充能量前，先修腎上腺。',
+    priority:['維生素 C（分次補）（腎上腺抗氧化）','加強 B 群（壓力荷爾蒙支持）','Q10（粒線體能量修復）'],
+  },
+  {
+    range:[10,14], type:'荷爾蒙失衡型',
+    title:'你的情緒，是荷爾蒙在說話',
+    desc:'長期壓抑、過度責任感造成的慢性壓力，正在干擾你的內分泌與解毒系統。甲狀腺、雌激素代謝都需要被支持。',
+    priority:['硒（甲狀腺活化）','亞麻仁渣（雌激素代謝）','超級 B 群 TMG（甲基化）'],
+  },
+  {
+    range:[15,99], type:'腸道免疫型',
+    title:'你的腸道，正在向你求救',
+    desc:'孤獨感、不安全感與缺乏安全感，是腸道炎症和免疫紊亂最常見的情緒伴隨。修復腸道屏障，是修復一切的底層基礎。',
+    priority:['L-麩醯胺酸（腸黏膜修復）','丁酸（免疫耐受）','維生素 D3+K2（免疫調節）'],
+  },
+];
+
+// ── QUIZ ─────────────────────────────────────────
+let quizState = {cur:0, answers:[], done:false};
+
+function renderQuiz(){
+  const area = document.getElementById('quiz-area');
+  if(quizState.done){renderResult();return;}
+  const q = QUIZ_QS[quizState.cur];
+  const pct = Math.round(quizState.cur/QUIZ_QS.length*100);
+  const sel = quizState.answers[quizState.cur];
+  area.innerHTML = `
+    <div class="quiz-wrap">
+      <div class="quiz-progress-bar"><div class="quiz-progress-fill" style="width:${pct}%"></div></div>
+      <div class="quiz-body">
+        <div style="font-size:11px;color:var(--text3);margin-bottom:8px">第 ${quizState.cur+1} 題 / 共 ${QUIZ_QS.length} 題</div>
+        <div class="quiz-q">${q.q}</div>
+        <div class="quiz-opts">
+          ${q.opts.map((o,i)=>`
+            <button class="quiz-opt ${sel===i?'chosen':''}" onclick="selectAnswer(${i})">${o}</button>
+          `).join('')}
+        </div>
+        <div class="quiz-nav">
+          ${quizState.cur>0?`<button class="btn-back" onclick="quizBack()">上一題</button>`:''}
+          <button class="btn-sage" onclick="quizNext()" ${sel===undefined?'disabled':''}>
+            ${quizState.cur<QUIZ_QS.length-1?'下一題 →':'查看我的節律報告 →'}
+          </button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function selectAnswer(i){
+  quizState.answers[quizState.cur]=i;
+  renderQuiz();
+}
+
+function quizNext(){
+  const sel = quizState.answers[quizState.cur];
+  if(sel===undefined)return;
+  quizState.cur++;
+  if(quizState.cur>=QUIZ_QS.length){quizState.done=true;renderResult();}
+  else renderQuiz();
+}
+
+function quizBack(){
+  if(quizState.cur>0){quizState.cur--;renderQuiz();}
+}
+
+function renderResult(){
+  const total = quizState.answers.reduce((s,a,i)=>s+(QUIZ_QS[i].scores[a]||0),0);
+  const res = RESULT_MAP.find(r=>total>=r.range[0]&&total<=r.range[1])||RESULT_MAP[RESULT_MAP.length-1];
+  const area = document.getElementById('quiz-area');
+  area.innerHTML = `
+    <div class="result-hero">
+      <div class="result-type">${res.type}</div>
+      <div class="result-title">${res.title}</div>
+      <div class="result-desc">${res.desc}</div>
+    </div>
+    <div style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:14px;margin-bottom:12px">
+      <div class="sys-body-label" style="margin-bottom:10px">你的優先修復方案</div>
+      ${res.priority.map(p=>{
+        const [name,...rest]=p.split('（');
+        const fn=rest.join('（').replace(/）$/,'');
+        return `<div class="nut-item" style="margin-bottom:6px">
+          <span class="nut-dot">✦</span>
+          <div class="nut-text"><strong>${name}</strong><br><span style="font-size:11px;color:var(--text3)">${fn}</span></div>
+        </div>`;
+      }).join('')}
+      <a class="nut-cta-btn" href="${SHOP}" target="_blank" style="margin-top:14px;display:flex">
+        ☕ 依這個方案選購 →
+      </a>
+    </div>
+    <button class="btn-back" style="width:100%;text-align:center;padding:10px" onclick="resetQuiz()">重新測驗</button>`;
+}
+
+function resetQuiz(){quizState={cur:0,answers:[],done:false};renderQuiz();}
+
+// ── RHYTHM CARDS ─────────────────────────────────
+function buildRhythmCards(){
+  const grid = document.getElementById('rhythm-grid');
+  grid.innerHTML = RHYTHMS.map((r,i)=>`
+    <div class="r-card" onclick="scrollToSys(${i})">
+      <div class="r-card-top">
+        <div class="r-num">${r.num}</div>
+        <div>
+          <div class="r-title">${r.title}</div>
+          <div class="r-emo">情緒：${r.emo}　症狀：${r.sym.split('、')[0]}…</div>
+        </div>
+      </div>
+      <div class="r-punch">「${r.punch}」</div>
+    </div>`).join('');
+}
+
+// ── SYSTEM CARDS ─────────────────────────────────
+function buildSysCards(){
+  const col = colorMap;
+  const wrap = document.getElementById('sys-cards');
+  wrap.innerHTML = RHYTHMS.map((r,i)=>{
+    const c = col[r.color];
+    return `
+    <div class="sys-card" id="sys-${i}">
+      <div class="sys-card-head" onclick="toggleSys(${i})">
+        <div class="sys-icon" style="background:${c.bg}">
+          <span style="color:${c.icon};font-weight:700;font-size:14px">${r.num}</span>
+        </div>
+        <div>
+          <div class="sys-name">${r.title}</div>
+          <div class="sys-tag">影響：${r.systems.join('・')}</div>
+        </div>
+        <span class="sys-chevron" id="schev-${i}">›</span>
+      </div>
+      <div class="sys-body" id="sbody-${i}">
+        <div class="sys-quote">「${r.punch}」</div>
+        <div class="sys-body-label">情緒 & 症狀</div>
+        <div class="symptom-row">
+          ${r.emo.split('、').map(e=>`<span class="symptom-chip chip-emo">😔 ${e}</span>`).join('')}
+          ${r.sym.split('、').map(s=>`<span class="symptom-chip chip-sym">⚠ ${s}</span>`).join('')}
+        </div>
+        <div class="sys-body-label">系統病理</div>
+        <div class="sys-path">${r.path}</div>
+        <div class="sys-body-label">精準補充方案</div>
+        <div class="nut-list">
+          ${r.nutrients.map(n=>`
+            <div class="nut-item">
+              <span class="nut-dot">✦</span>
+              <div class="nut-text"><strong>${n.name}</strong> — ${n.fn}</div>
+            </div>`).join('')}
+        </div>
+        <div class="nut-cta" style="margin-top:12px">
+          <div class="nut-cta-title">針對「${r.title}」的修復方案</div>
+          <div class="nut-cta-sub">先修節律，再補能量。精準方案比大量補充更有效。</div>
+          <a class="nut-cta-btn" href="${SHOP}" target="_blank">選購此類型方案 →</a>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleSys(i){
+  const body=document.getElementById('sbody-'+i);
+  const chev=document.getElementById('schev-'+i);
+  const open=body.classList.toggle('open');
+  chev.textContent=open?'⌄':'›';
+  chev.style.transform=open?'rotate(0)':'rotate(0)';
+}
+
+function scrollToSys(i){
+  const el=document.getElementById('sys-'+i);
+  if(el){
+    el.scrollIntoView({behavior:'smooth',block:'start'});
+    setTimeout(()=>{
+      const body=document.getElementById('sbody-'+i);
+      if(!body.classList.contains('open'))toggleSys(i);
+    },400);
+  }
+}
+
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400);}
+
+// ── INIT ─────────────────────────────────────────
+buildRhythmCards();
+buildSysCards();
+renderQuiz();
+</script>
+</body>
+</html>
